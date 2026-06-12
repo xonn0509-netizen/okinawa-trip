@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沖縄2泊3日 ファミリー旅行プラン</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean-deep: #0a4f6e;
+      --ocean-mid:  #1a7fa0;
+      --ocean-light: #a8dce8;
+      --sand:       #f5eddb;
+      --coral:      #e8664a;
+      --ivory:      #fdfaf4;
+      --text:       #1c1c1c;
+      --muted:      #6b7b85;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-mid) 60%, var(--ocean-light) 100%);
+      color: white;
+      padding: 80px 24px 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--ivory);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .tag {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      padding: 64px 0 40px;
+    }
+    .section-header h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      color: var(--ocean-deep);
+      margin-bottom: 6px;
+    }
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── DAY CARD ── */
+    .day-block {
+      margin-bottom: 56px;
+    }
+    .day-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ocean-deep);
+      color: white;
+      padding: 6px 20px 6px 14px;
+      border-radius: 0 999px 999px 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      margin-left: -20px;
+    }
+    .day-label .day-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .day-theme {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      letter-spacing: 0.08em;
+    }
+
+    .spots {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .spots::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--ocean-light), transparent);
+    }
+
+    .spot-card {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 0 16px;
+      padding-bottom: 28px;
+      position: relative;
+    }
+    .spot-time-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .spot-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 3px solid var(--ivory);
+      box-shadow: 0 0 0 2px var(--coral);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .spot-time {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      writing-mode: horizontal-tb;
+      white-space: nowrap;
+    }
+    .spot-body {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border: 1px solid #e8eef2;
+      box-shadow: 0 2px 8px rgba(10,79,110,0.06);
+      transition: box-shadow 0.2s;
+    }
+    .spot-body:hover {
+      box-shadow: 0 4px 18px rgba(10,79,110,0.13);
+    }
+    .spot-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 4px;
+    }
+    .spot-location {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .spot-desc {
+      font-size: 0.88rem;
+      color: #444;
+      line-height: 1.65;
+    }
+    .spot-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+    .badge-nature  { background: #d4f0e0; color: #1a6641; }
+    .badge-history { background: #fde8d8; color: #a04020; }
+    .badge-gourmet { background: #fdf5c8; color: #7a6010; }
+    .badge-family  { background: #dce8ff; color: #1a3a8a; }
+
+    /* ── TIPS ── */
+    .tips-section {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 64px;
+    }
+    .tips-section h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: var(--ocean-deep);
+      margin-bottom: 18px;
+    }
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tips-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .tip-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ocean-deep);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 600px) {
+      .day-label { margin-left: -20px; }
+      .tips-section { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Family Travel Plan</p>
+  <h1>沖縄 2泊3日<br>ファミリー旅行プラン</h1>
+  <p class="hero-sub">中部エリアをベースに、自然・歴史・グルメをバランスよく。子連れでも無理なく回れるルートです。</p>
+  <div class="tags">
+    <span class="tag">🏖️ 自然・海</span>
+    <span class="tag">🏯 歴史・文化</span>
+    <span class="tag">🍜 グルメ</span>
+    <span class="tag">👨‍👩‍👧 家族向け</span>
+    <span class="tag">🚗 レンタカー推奨</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- DAY 1 -->
+  <div class="section-header">
+    <h2>3日間のスケジュール</h2>
+    <p>移動時間を考慮した、無理のない計画です</p>
+  </div>
+
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">1</span>
+      <span class="day-theme">DAY&nbsp;— 自然ドライブ日</span>
+    </div>
+    <div class="spots">
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">09:00</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">残波岬</div>
+          <div class="spot-location">📍 読谷村</div>
+          <p class="spot-desc">白い灯台と断崖絶壁が広がる絶景スポット。朝一番で訪れると人が少なく、打ち寄せる波と青い海を独占できます。灯台に登ると360°のパノラマ。</p>
+          <span class="spot-badge badge-nature">🌊 自然</span>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">11:30</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">美ら海水族館</div>
+          <div class="spot-location">📍 本部町（海洋博公園内）</div>
+          <p class="spot-desc">ジンベエザメとマンタが泳ぐ「黒潮の海」水槽は圧巻。イルカショー（オキちゃん劇場）は無料で観覧できます。タッチプールで子どもも大興奮。午後は混雑するので早めに入場を。</p>
+          <span class="spot-badge badge-family">👨‍👩‍👧 子連れ◎</span>
+          <span class="spot-badge badge-nature">🐋 自然</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">2</span>
+      <span class="day-theme">DAY&nbsp;— 歴史 × 絶景 × グルメ</span>
+    </div>
+    <div class="spots">
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">09:30</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">勝連城跡</div>
+          <div class="spot-location">📍 うるま市</div>
+          <p class="spot-desc">世界遺産・琉球王国グスク群のひとつ。丘の頂上からは海中道路と東シナ海が一望できる絶景。2016年にはローマ帝国のコインが発掘されており、謎多き城跡としても有名。</p>
+          <span class="spot-badge badge-history">🏯 歴史</span>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">11:30</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">海中道路</div>
+          <div class="spot-location">📍 うるま市</div>
+          <p class="spot-desc">全長4.75kmの海の上を走る道路。左右に広がるエメラルドグリーンの海は沖縄屈指のドライブスポット。途中の「海の駅あやはし館」で休憩＆お土産を。</p>
+          <span class="spot-badge badge-nature">🌊 自然</span>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">17:00</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">アメリカンビレッジ</div>
+          <div class="spot-location">📍 北谷町・美浜</div>
+          <p class="spot-desc">夕日スポットとして有名。日が沈むとカラフルなライトアップが始まり、観覧車が空を彩ります。レストランやショッピングが充実しており、夕食もここで済ませると便利。</p>
+          <span class="spot-badge badge-gourmet">🍽️ グルメ</span>
+          <span class="spot-badge badge-family">🛍️ ショッピング</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">3</span>
+      <span class="day-theme">DAY&nbsp;— 那覇観光 → 帰路</span>
+    </div>
+    <div class="spots">
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">09:00</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">首里城</div>
+          <div class="spot-location">📍 那覇市首里</div>
+          <p class="spot-desc">2019年の火災から復元工事が進み、2026年秋〜冬に正殿が公開予定。復元中の今しか見られない貴重な姿を体験できます。石畳の道や城壁の景色だけでも十分に見応えあり。</p>
+          <span class="spot-badge badge-history">🏯 歴史・世界遺産</span>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-time-col">
+          <div class="spot-dot"></div>
+          <span class="spot-time">11:30</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-name">国際通り</div>
+          <div class="spot-location">📍 那覇市</div>
+          <p class="spot-desc">約1.6kmに渡るお土産・グルメのメインストリート。サーターアンダギー、ちんすこう、沖縄そばなど沖縄グルメをここで堪能。帰りの空港土産もここで揃えられます。</p>
+          <span class="spot-badge badge-gourmet">🍜 グルメ</span>
+          <span class="spot-badge badge-family">🛍️ お土産</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <h3>💡 ファミリー向け 旅のヒント</h3>
+    <ul class="tips-list">
+      <li>
+        <span class="tip-icon">🚗</span>
+        <span><strong>レンタカーは必須。</strong>中部〜北部エリアはバスの本数が少なく、子連れには特に車移動が快適です。那覇空港でそのまま借りて出発するのがおすすめ。</span>
+      </li>
+      <li>
+        <span class="tip-icon">🐠</span>
+        <span><strong>美ら海水族館は午前中に。</strong>午後から一気に混雑します。チケットは公式サイトで事前購入すると入場がスムーズ。</span>
+      </li>
+      <li>
+        <span class="tip-icon">🏯</span>
+        <span><strong>首里城は2026年秋〜冬にさらにオープンが進む予定。</strong>訪問時期によって見られるエリアが異なるので、公式サイトで最新情報を確認してください。</span>
+      </li>
+      <li>
+        <span class="tip-icon">☀️</span>
+        <span><strong>日焼け対策を万全に。</strong>沖縄の紫外線は本州より格段に強く、曇りでも日焼けします。帽子・日焼け止め・ラッシュガードは必携。</span>
+      </li>
+      <li>
+        <span class="tip-icon">🌀</span>
+        <span><strong>台風シーズン（7〜9月）に注意。</strong>急な台風接近で観光スポットが閉鎖になることもあります。旅行保険への加入と、天気予報のこまめなチェックを。</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <p>🌺 Okinawa Family Trip Plan — Generated with Claude</p>
+</footer>
+
+</body>
+</html>
